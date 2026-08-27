@@ -88,6 +88,16 @@ function Detail({ c, onClose }) {
           <div className="metric"><div className="k">Volumen 1h</div><div className="v">{fmtUsd(c.entry_vol_h1)}</div></div>
         </div>
 
+        {c.peak_gain_pct != null && (
+          <div style={{ background: 'var(--green-bg)', borderRadius: 12, padding: 14, textAlign: 'center', margin: '4px 0 4px' }}>
+            <div style={{ fontSize: 11, color: 'var(--green)' }}>Máximo alcanzado desde la detección</div>
+            <div style={{ fontSize: 26, fontWeight: 700, color: 'var(--green)', fontFamily: 'var(--mono)', marginTop: 2 }}>
+              {c.peak_gain_pct > 0 ? '+' : ''}{Math.round(c.peak_gain_pct)}%
+            </div>
+            {c.peak_price && <div style={{ fontSize: 11, color: 'var(--text-2)', marginTop: 2 }}>pico ${c.peak_price}</div>}
+          </div>
+        )}
+
         {bars.some(([, v]) => v != null) && (
           <>
             <div className="section-label">Desglose del score</div>
